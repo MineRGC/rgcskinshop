@@ -132,9 +132,20 @@
 .announcer-dual{position:absolute;inset:0;display:block;padding:0}
 .announcer-dual img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);max-width:none;max-height:none;padding:0;object-fit:contain}
 .announcer-dual .announcer-frame-2{opacity:0}
-.announcer-video{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid rgba(230,57,70,.35);border-radius:6px;background:rgba(230,57,70,.10);color:#ff7a84;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
-.announcer-video:hover{background:rgba(230,57,70,.24);color:#fff;transform:translateY(-1px)}
+.announcer-video,.lod-setup-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:29px;padding:5px 9px;border:1px solid rgba(217,173,76,.42);border-radius:6px;background:rgba(217,173,76,.10);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.announcer-video:hover,.lod-setup-btn:hover{background:rgba(217,173,76,.22);color:#fff;transform:translateY(-1px)}
 .product-tags{flex-wrap:wrap}
+.lod-modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
+.lod-modal.open{display:flex}
+.lod-modal-panel{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#171e26,#090d11);border:1px solid rgba(217,173,76,.48);box-shadow:0 24px 80px rgba(0,0,0,.65);padding:28px}
+.lod-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+.lod-modal-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.lod-modal-title{font:900 34px/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:7px 0 0;color:#fff}
+.lod-modal-close{flex:0 0 auto;width:36px;height:36px;border:1px solid rgba(255,255,255,.18);background:#10151b;color:#fff;font-size:23px;cursor:pointer}
+.lod-modal-copy{font-size:13px;line-height:1.85;color:#d4d9df;margin:0 0 18px}
+.lod-modal-copy strong{color:var(--gold2)}
+.lod-modal-image{width:100%;max-height:440px;object-fit:contain;background:#080b0e;border:1px solid rgba(255,255,255,.09);padding:8px}
+@media(max-width:520px){.lod-modal{padding:12px}.lod-modal-panel{padding:18px}.lod-modal-title{font-size:29px}.lod-modal-copy{font-size:12px}}
 </style><style>
 /* Shared footer — identical visual style across every page */
 .home-style-footer{border-top:1px solid var(--line,rgba(255,255,255,.1));padding:30px 0;background:#07090b;color:#fff;width:100%;box-sizing:border-box}
@@ -178,8 +189,18 @@
 <img alt="Announcer Collection" class="strength-mark" src="https://i.imgur.com/XvyxSql.png"/></header>
 <div class="strength-toolbar"><div class="strength-count"><span id="productCount">3</span> PRODUCTS <small>AVAILABLE IN THIS COLLECTION</small></div>
 <label class="strength-search"><input aria-label="Search Announcer skins" autocomplete="off" id="productSearch" placeholder="Search announcer, skin or version..." type="search"/></label></div>
-<div class="products-grid" id="productsGrid"><article class="product-card" data-search="#79 Chatwheel Any hero DotA 7.00b0 • LoD: unsupported Dota LoD Unsupported"><div class="product-visual"><div class="announcer-dual"><img alt="#79 Chatwheel" class="announcer-frame announcer-frame-1" decoding="async" loading="lazy" onerror="this.style.display='none'" src="https://i.imgur.com/chuz8xb.png"/><img alt="#79 Chatwheel alternate" class="announcer-frame announcer-frame-2" decoding="async" loading="lazy" onerror="this.style.display='none'" src="https://i.imgur.com/a8YevFe.png"/></div><span class="product-id">#79</span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span>#79</div><h3>#79 Chatwheel</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 7.00b0 • LoD: unsupported</b></p></div><div class="product-footer"><div class="product-price">$10<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD Unsupported</span><button class="announcer-video" data-video="https://youtu.be/SZNFPs31H6w" type="button">⚙ How to setting</button></div></div></div></article><article class="product-card" data-search="#77 Announcer Anime Any hero DotA 6.90b1 • LoD: 6.88d2 Dota LoD"><div class="product-visual"><img alt="#77 Announcer Anime" decoding="async" loading="lazy" onerror="this.closest('.product-visual').classList.add('image-missing');this.style.display='none'" src="https://i.imgur.com/CbNcDDv.jpg"/><span class="product-id">#77</span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span>#77</div><h3>#77 Announcer Anime</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 6.90b1 • LoD: 6.88d2</b></p></div><div class="product-footer"><div class="product-price">$8<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD</span><button class="announcer-video" data-video="https://youtu.be/tZ--4UP8xQ0" type="button">⚙ How to setting</button></div></div></div></article><article class="product-card" data-search="Announcer Sexy Any hero DotA 6.90b1 • LoD: v6.85p7.1 Dota LoD"><div class="product-visual"><img alt="Announcer Sexy" decoding="async" loading="lazy" onerror="this.closest('.product-visual').classList.add('image-missing');this.style.display='none'" src="https://i.imgur.com/O5SDMHn.jpg"/><span class="product-id"></span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span></div><h3>Announcer Sexy</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 6.90b1 • LoD: v6.85p7.1</b></p></div><div class="product-footer"><div class="product-price">$5<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD</span><button class="announcer-video" data-video="https://youtu.be/tZ--4UP8xQ0" type="button">⚙ How to setting</button></div></div></div></article></div>
-<div class="no-products" id="noProducts">No announcers found.</div></div></main><script>(function(){
+<div class="products-grid" id="productsGrid"><article class="product-card" data-search="#79 Chatwheel Any hero DotA 7.00b0 • LoD: unsupported Dota LoD Unsupported"><div class="product-visual"><div class="announcer-dual"><img alt="#79 Chatwheel" class="announcer-frame announcer-frame-1" decoding="async" loading="lazy" onerror="this.style.display='none'" src="https://i.imgur.com/chuz8xb.png"/><img alt="#79 Chatwheel alternate" class="announcer-frame announcer-frame-2" decoding="async" loading="lazy" onerror="this.style.display='none'" src="https://i.imgur.com/a8YevFe.png"/></div><span class="product-id">#79</span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span>#79</div><h3>#79 Chatwheel</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 7.00b0 • LoD: unsupported</b></p></div><div class="product-footer"><div class="product-price">$10<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD Unsupported</span><button class="announcer-video" data-video="https://youtu.be/SZNFPs31H6w" type="button">⚙ Dota Setup</button></div></div></div></article><article class="product-card" data-search="#77 Announcer Anime Any hero DotA 6.90b1 • LoD: 6.88d2 Dota LoD"><div class="product-visual"><img alt="#77 Announcer Anime" decoding="async" loading="lazy" onerror="this.closest('.product-visual').classList.add('image-missing');this.style.display='none'" src="https://i.imgur.com/CbNcDDv.jpg"/><span class="product-id">#77</span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span>#77</div><h3>#77 Announcer Anime</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 6.90b1 • LoD: 6.88d2</b></p></div><div class="product-footer"><div class="product-price">$8<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD</span><button class="announcer-video" data-video="https://youtu.be/tZ--4UP8xQ0" type="button">⚙ Dota Setup</button><button class="lod-setup-btn" type="button" data-lod-setup>⚙ LoD Setup</button></div></div></div></article><article class="product-card" data-search="Announcer Sexy Any hero DotA 6.90b1 • LoD: v6.85p7.1 Dota LoD"><div class="product-visual"><img alt="Announcer Sexy" decoding="async" loading="lazy" onerror="this.closest('.product-visual').classList.add('image-missing');this.style.display='none'" src="https://i.imgur.com/O5SDMHn.jpg"/><span class="product-id"></span><span class="visual-index">RGC / ANNOUNCER</span><div class="visual-fallback">IMAGE UNAVAILABLE</div></div><div class="product-info"><div class="product-kicker">ANNOUNCER COLLECTION<span>•</span></div><h3>Announcer Sexy</h3><div class="product-details"><p><span>Works on</span><b>Any hero</b></p><p class="version-detail"><span>Available since</span><b>DotA 6.90b1 • LoD: v6.85p7.1</b></p></div><div class="product-footer"><div class="product-price">$5<small>USD</small></div><div class="product-tags"><span>Dota</span><span>LoD</span><button class="announcer-video" data-video="https://youtu.be/tZ--4UP8xQ0" type="button">⚙ Dota Setup</button><button class="lod-setup-btn" type="button" data-lod-setup>⚙ LoD Setup</button></div></div></div></article></div>
+<div class="no-products" id="noProducts">No announcers found.</div></div></main><div class="lod-modal" id="lodSetupModal" role="dialog" aria-modal="true" aria-labelledby="lodSetupTitle">
+  <div class="lod-modal-panel">
+    <div class="lod-modal-head">
+      <div><div class="lod-modal-kicker">Announcer setup guide</div><h2 class="lod-modal-title" id="lodSetupTitle">How to set up in LoD</h2></div>
+      <button class="lod-modal-close" type="button" id="lodSetupClose" aria-label="Close">×</button>
+    </div>
+    <p class="lod-modal-copy"><strong>In LoD:</strong> You have to enable the announcer manually. Select your Circle of power, choose Game Options and click Announcer button. Then select the one you want to use further. Your choice is saved upon clicking, you don't have to do that every game.</p>
+    <img class="lod-modal-image" src="https://i.postimg.cc/LXkbrTm7/Screenshot-3.png" alt="LoD announcer selection settings">
+  </div>
+</div>
+<script>(function(){
  const toggle=document.getElementById('menuToggle');
  const links=document.getElementById('navLinks');
  if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}
@@ -191,7 +212,20 @@
  input?.addEventListener('input',filter);
  document.querySelectorAll('.product-video').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.video;if(url)window.open(url,'_blank','noopener,noreferrer');}));
  filter();
-})();</script><script id="announcer-interactions">
+})();</script><script id="lod-setup-modal-interactions">
+(function(){
+  const modal=document.getElementById('lodSetupModal');
+  const closeButton=document.getElementById('lodSetupClose');
+  if(!modal) return;
+  function openModal(){modal.classList.add('open');document.body.style.overflow='hidden';}
+  function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+  document.querySelectorAll('[data-lod-setup]').forEach(button=>button.addEventListener('click',openModal));
+  closeButton?.addEventListener('click',closeModal);
+  modal.addEventListener('click',event=>{if(event.target===modal)closeModal();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+})();
+</script>
+<script id="announcer-interactions">
 document.querySelectorAll('.announcer-video').forEach(button=>{
  button.addEventListener('click',()=>{
   const url=button.dataset.video;
